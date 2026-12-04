@@ -1,0 +1,307 @@
+[
+  {
+    "name": "TraceLab",
+    "title": "Agent Function Calling Benchmark",
+    "slug": "agent-function-calling-benchmark",
+    "category": "AI evaluation",
+    "stat": "60 synthetic scenarios",
+    "description": "Replay a tool call and see whether its order, arguments and final answer hold up.",
+    "problem": "An agent can arrive at the expected answer after calling the wrong tool or supplying the wrong arguments. Which step failed?",
+    "approach": "Replay recorded calls with deterministic tools. Compare the sequence, arguments, execution result and final answer independently, then combine them for a task verdict.",
+    "architecture": [
+      "Candidate trace",
+      "Simulated tools",
+      "Per-step verdicts"
+    ],
+    "tools": [
+      "Python",
+      "JSON",
+      "JavaScript"
+    ],
+    "testing": "The recorded demo passes 57 of 60 tasks after three errors were introduced into reference traces. Regression tests cover incorrect tool names, arguments and missing responses.",
+    "limits": "The reference traces and errors are constructed. The scores describe this fixture and cannot establish how a deployed agent performs.",
+    "evidence": "https://github.com/vivekiitb2708/agent-function-calling-benchmark/blob/dce6a5f6ef3382114d5919907a2663987fd0c0e7/data/demo_report.json",
+    "demo": "https://vivekiitb2708.github.io/agent-function-calling-benchmark/web/",
+    "repo": "https://github.com/vivekiitb2708/agent-function-calling-benchmark"
+  },
+  {
+    "name": "ChemLab",
+    "title": "Chemistry & STEM Reasoning Benchmark",
+    "slug": "chemistry-stem-reasoning-benchmark",
+    "category": "Science",
+    "stat": "120 constructed questions",
+    "description": "Inspect the formula, numerical tolerance and required unit behind a chemistry answer.",
+    "problem": "A numerical answer may round correctly yet use the wrong unit. How can a scorer explain the difference?",
+    "approach": "Compare submitted values with a calculated reference using absolute and relative tolerances. Check units separately across thermodynamics, kinetics, equilibrium, spectroscopy, electrochemistry and stoichiometry.",
+    "architecture": [
+      "Reference calculation",
+      "Value and unit checks",
+      "Outcome by domain"
+    ],
+    "tools": [
+      "Python",
+      "Numerical methods",
+      "JSON"
+    ],
+    "testing": "Four deliberately altered responses produce four distinct outcomes in the recorded run. The remaining 116 pass. Tests exercise rounding, wrong units and non-finite values.",
+    "limits": "The questions come from a small family of templates. They measure agreement with specified calculations and leave open-ended chemical reasoning unevaluated.",
+    "evidence": "https://github.com/vivekiitb2708/chemistry-stem-reasoning-benchmark/blob/d69bf5ffea0caacf219af8b94a6d0551d0308dd9/data/demo_report.json",
+    "demo": "https://vivekiitb2708.github.io/chemistry-stem-reasoning-benchmark/web/",
+    "repo": "https://github.com/vivekiitb2708/chemistry-stem-reasoning-benchmark"
+  },
+  {
+    "name": "PreferenceLab",
+    "title": "Human Preference Evaluation Studio",
+    "slug": "human-preference-evaluation-studio",
+    "category": "AI evaluation",
+    "stat": "150 synthetic pairs",
+    "description": "Compare two answers, record a preference and inspect how reviewers agree.",
+    "problem": "Two reviewers can prefer different answers even when they share a rubric. Which differences come from scoring, and which come from their final choice?",
+    "approach": "Score accuracy, instruction following, helpfulness and clarity. Save the reviewer’s choice and rationale separately from the weighted suggestion. Count exact agreement among reviewers who assessed the same pair.",
+    "architecture": [
+      "Response pair",
+      "Weighted review",
+      "Agreement and export"
+    ],
+    "tools": [
+      "Python",
+      "SQLite",
+      "JavaScript",
+      "JSONL"
+    ],
+    "testing": "Unit tests cover rubric validation, record replacement, persistence and agreement. Browser logic checks exercise the scoring and export workflow.",
+    "limits": "The browser keeps annotations on the visitor’s device. Public reference labels and self-selected reviewer aliases limit conclusions about independent human agreement.",
+    "evidence": "https://github.com/vivekiitb2708/human-preference-evaluation-studio/blob/5596e15b1828e96db2ecbdbd57c226ecdaa8537d/data/pairs.json",
+    "demo": "https://vivekiitb2708.github.io/human-preference-evaluation-studio/web/",
+    "repo": "https://github.com/vivekiitb2708/human-preference-evaluation-studio"
+  },
+  {
+    "name": "FactLab",
+    "title": "LLM Factuality Auditor",
+    "slug": "llm-factuality-auditor",
+    "category": "AI evaluation",
+    "stat": "72 structured claims",
+    "description": "Check a numerical claim and its citations against a small, inspectable evidence library.",
+    "problem": "A citation can exist without supporting the stated number. How should an auditor describe those two outcomes?",
+    "approach": "Match the structured claim to facts in the supplied fictional sources. Report the evidence verdict and citation status separately, so a reviewer can trace the reason for each.",
+    "architecture": [
+      "Claim and citations",
+      "Structured fact matching",
+      "Two verdicts"
+    ],
+    "tools": [
+      "Python",
+      "JSON",
+      "JavaScript"
+    ],
+    "testing": "The reference report matches all 72 expected claim labels and citation statuses. Tests also exercise missing evidence and conflicts.",
+    "limits": "The rules operate on structured claims in a closed evidence set. Free-form fact checking and open-web retrieval are outside the experiment.",
+    "evidence": "https://github.com/vivekiitb2708/llm-factuality-auditor/blob/76f2e53c728992ce93ea51b97e6229d173565c31/data/reference_report.json",
+    "demo": "https://vivekiitb2708.github.io/llm-factuality-auditor/web/",
+    "repo": "https://github.com/vivekiitb2708/llm-factuality-auditor"
+  },
+  {
+    "name": "CodeLab",
+    "title": "Coding Agent Evaluation Lab",
+    "slug": "coding-agent-evaluation-lab",
+    "category": "AI evaluation",
+    "stat": "12 tasks · 48 cases",
+    "description": "Inspect Python practice submissions and distinguish incorrect output from execution failures.",
+    "problem": "When a candidate function fails, is its result wrong, is a submission absent or did the function fail to run?",
+    "approach": "Pair each task with explicit input/output examples. The local evaluator runs trusted submissions and records per-case outcomes. The browser supports prediction, draft editing and export.",
+    "architecture": [
+      "Task fixtures",
+      "Local Python evaluation",
+      "Case-level report"
+    ],
+    "tools": [
+      "Python",
+      "JSON",
+      "JavaScript"
+    ],
+    "testing": "Reference submissions pass all 48 cases. The deliberately buggy set passes 37. Regression tests cover wrong values, wrong types, exceptions and timeouts.",
+    "limits": "This is a small constructed practice set. The browser displays recorded results and exports drafts. Executing submissions requires a trusted local environment.",
+    "evidence": "https://github.com/vivekiitb2708/coding-agent-evaluation-lab/blob/c2b86074f6879d6a8a652f3f76f73569fc359505/data/reference_report.json",
+    "demo": "https://vivekiitb2708.github.io/coding-agent-evaluation-lab/web/",
+    "repo": "https://github.com/vivekiitb2708/coding-agent-evaluation-lab"
+  },
+  {
+    "name": "AlgoScope",
+    "title": "Algorithmic Reasoning Lab",
+    "slug": "algorithmic-reasoning-lab",
+    "category": "Engineering",
+    "stat": "8 interactive algorithms",
+    "description": "Step through a search, graph traversal or optimization routine and inspect its intermediate state.",
+    "problem": "An algorithm can pass a familiar example and still fail on an edge case. How can a reader check a trace and its final answer?",
+    "approach": "Run a browser trace for a custom input and inspect the successive states. Compare selected optimized Python functions with simpler exhaustive implementations.",
+    "architecture": [
+      "Custom JSON",
+      "Algorithm trace",
+      "Playback and result"
+    ],
+    "tools": [
+      "Python",
+      "JavaScript",
+      "Algorithms"
+    ],
+    "testing": "The Python suite makes 400 seeded brute-force comparisons across maximum subarray and two-sum. Other tests cover graph, matrix and boundary cases.",
+    "limits": "The randomized comparisons apply to two functions. Recorded timings depend on the inputs, implementation and machine.",
+    "evidence": "https://github.com/vivekiitb2708/algorithmic-reasoning-lab/blob/09d8f402ee80ee217b53000f08afb713c7586ef2/tests/test_core.py",
+    "demo": "https://vivekiitb2708.github.io/algorithmic-reasoning-lab/web/",
+    "repo": "https://github.com/vivekiitb2708/algorithmic-reasoning-lab"
+  },
+  {
+    "name": "RiskSignal",
+    "title": "Financial Fraud Intelligence Lab",
+    "slug": "financial-fraud-detection",
+    "category": "Analytics",
+    "stat": "30,000 simulated transactions",
+    "description": "Explore the cost of a missed case and the number of alerts a review team would receive.",
+    "problem": "With rare positive labels, how much manual review does an alert threshold produce and how many cases does it miss?",
+    "approach": "Split simulated transactions chronologically. Compare two baselines with logistic regression and random forest. Select using validation cost and report performance on a later held-out period.",
+    "architecture": [
+      "Seeded transactions",
+      "Chronological evaluation",
+      "Review-capacity analysis"
+    ],
+    "tools": [
+      "Python",
+      "scikit-learn",
+      "NumPy",
+      "Classification metrics"
+    ],
+    "testing": "Tests check deterministic generation, split boundaries, confusion counts and threshold selection. The metrics report records 6,010 transactions in the held-out period.",
+    "limits": "Interactive scoring uses exported logistic-regression coefficients. Random-forest results are recorded separately. Labels, costs and transaction behavior are simulated.",
+    "evidence": "https://github.com/vivekiitb2708/financial-fraud-detection/blob/23cd436f6f0bff18ae3fb2fd9bdb28fdee1c4bf5/reports/metrics.json",
+    "demo": "https://vivekiitb2708.github.io/financial-fraud-detection/web/",
+    "repo": "https://github.com/vivekiitb2708/financial-fraud-detection"
+  },
+  {
+    "name": "Kinetix",
+    "title": "Computational Science Lab",
+    "slug": "computational-science-lab",
+    "category": "Science",
+    "stat": "Euler and RK4",
+    "description": "Change the time step and see how closely a numerical reaction model follows its analytical solution.",
+    "problem": "How much numerical error accumulates when an ideal first-order reaction is simulated at discrete time steps?",
+    "approach": "Integrate the decay with Euler and fourth-order Runge–Kutta updates. Compare concentrations with the exponential solution over the same grid and inspect the error.",
+    "architecture": [
+      "Reaction parameters",
+      "Two integrators",
+      "Analytical error"
+    ],
+    "tools": [
+      "Python",
+      "Chemical kinetics",
+      "Numerical methods"
+    ],
+    "testing": "Tests check a known Euler step, RK4 accuracy, convergence as the grid is refined, zero-rate behavior and the initial conditions.",
+    "limits": "The system represents one irreversible first-order reaction. Product concentration is derived by conservation. The example uses simulated values.",
+    "evidence": "https://github.com/vivekiitb2708/computational-science-lab/blob/fe740147197e904feec6adaaacab749bf65bc0b6/results/summary.json",
+    "demo": "https://vivekiitb2708.github.io/computational-science-lab/web/",
+    "repo": "https://github.com/vivekiitb2708/computational-science-lab"
+  },
+  {
+    "name": "DataLens",
+    "title": "Python Data Analysis Lab",
+    "slug": "python-data-analysis-lab",
+    "category": "Analytics",
+    "stat": "CSV and JSONL",
+    "description": "Follow a measurement from its input row to a rejection reason or a fitted calibration line.",
+    "problem": "How can a reviewer see which malformed records were excluded and how the remaining measurements affect a calibration?",
+    "approach": "Parse the CSV, reject malformed or non-finite values, calculate descriptive statistics and fit a straight line. A separate JSONL pipeline validates response records.",
+    "architecture": [
+      "Raw records",
+      "Validation and cleaning",
+      "Fit and quality report"
+    ],
+    "tools": [
+      "Python",
+      "CSV",
+      "JSONL",
+      "Linear regression"
+    ],
+    "testing": "The supplied CSV contains six valid pairs and three deliberately malformed rows. Tests exercise parser failures and degenerate regression inputs.",
+    "limits": "The valid points lie on a constructed straight line. A fit to those points supplies no evidence about prediction on new laboratory samples.",
+    "evidence": "https://github.com/vivekiitb2708/python-data-analysis-lab/blob/b43d3d96f182fab569e22ec71169576168ac4210/data/measurements.csv",
+    "demo": "https://vivekiitb2708.github.io/python-data-analysis-lab/web/",
+    "repo": "https://github.com/vivekiitb2708/python-data-analysis-lab"
+  },
+  {
+    "name": "RetailIQ",
+    "title": "Retail Customer Analytics",
+    "slug": "retail-customer-analytics",
+    "category": "Analytics",
+    "stat": "24 simulated months",
+    "description": "Compare repeat purchasing, refund exposure and the share of sales attributable to top products.",
+    "problem": "Which products account for the most gross sales and which refunds have the greatest effect on net revenue?",
+    "approach": "Aggregate simulated order and return lines with SQL. Book refunds on their return dates and calculate concentration on gross sales. Use a calendar to preserve periods with no activity.",
+    "architecture": [
+      "Order and return lines",
+      "SQL aggregations",
+      "Monthly and SKU reports"
+    ],
+    "tools": [
+      "SQL",
+      "SQLite",
+      "Python",
+      "Window functions"
+    ],
+    "testing": "Tests use fixtures with cancellations, refunds, empty months and zero denominators. The recorded report covers January 2024 through December 2025.",
+    "limits": "Repeat purchasing is measured within the observation window. The dataset represents a fictional retailer, so the results describe the simulation.",
+    "evidence": "https://github.com/vivekiitb2708/retail-customer-analytics/blob/e532b9936f77c492307bc36580f50c39584928db/reports/metrics.json",
+    "demo": "https://vivekiitb2708.github.io/retail-customer-analytics/web/",
+    "repo": "https://github.com/vivekiitb2708/retail-customer-analytics"
+  },
+  {
+    "name": "Retention Lab",
+    "title": "SaaS Retention Analytics",
+    "slug": "saas-retention-lab",
+    "category": "Analytics",
+    "stat": "1,200 fictional customers",
+    "description": "Reconcile subscription revenue changes and compare customers at the same age after signup.",
+    "problem": "Which revenue movements explain the change in monthly recurring revenue, and how does retention vary by signup cohort?",
+    "approach": "Build a seeded customer-month panel. Use SQL to separate new, expansion, contraction and churn movements. Group customers by signup month and compare cohorts with enough follow-up.",
+    "architecture": [
+      "Subscription panel",
+      "SQL movement ledger",
+      "Cohort and MRR views"
+    ],
+    "tools": [
+      "Python",
+      "SQLite",
+      "SQL",
+      "Cohort analysis"
+    ],
+    "testing": "Hand-calculated fixtures check known revenue movements, cohort retention and censoring. The recorded simulation contains 14,400 customer-month observations.",
+    "limits": "The generator specifies customer behavior and channel differences. The outputs illustrate metric definitions and cannot establish a causal acquisition-channel effect.",
+    "evidence": "https://github.com/vivekiitb2708/saas-retention-lab/blob/ab45d4f6f590b5ad845974ada86b5367bd66fda1/reports/RESULTS.md",
+    "demo": "https://vivekiitb2708.github.io/saas-retention-lab/frontend/",
+    "repo": "https://github.com/vivekiitb2708/saas-retention-lab"
+  },
+  {
+    "name": "EvalPulse",
+    "title": "LLM Evaluation Lab V2",
+    "slug": "llm-evaluation-lab-v2",
+    "category": "AI evaluation",
+    "stat": "100 templated cases",
+    "description": "Inspect exact-match decisions for supplied answers across five small prompt families.",
+    "problem": "Can an evaluator distinguish missing responses from strings that differ from the expected answer?",
+    "approach": "Generate structured prompts from five templates, validate response IDs, then compare answer strings exactly. Export per-case reasons and category summaries.",
+    "architecture": [
+      "Templated prompts",
+      "Supplied response map",
+      "Exact-match report"
+    ],
+    "tools": [
+      "Python",
+      "JSON",
+      "JavaScript"
+    ],
+    "testing": "Tests check the 100-case count, missing and mismatched responses, unknown IDs, wrong types, exact matching and category counts.",
+    "limits": "The demo uses synthetic responses. The original evaluator and dataset are credited to Ricky Raushan under the MIT license. The AI-assisted V2 extension is maintained separately.",
+    "evidence": "https://github.com/vivekiitb2708/llm-evaluation-lab-v2/blob/1815beda575e31d2bb3956a220846883910297c8/benchmark_v2.py",
+    "demo": "https://vivekiitb2708.github.io/llm-evaluation-lab-v2/web/",
+    "repo": "https://github.com/vivekiitb2708/llm-evaluation-lab-v2"
+  }
+]

@@ -1,62 +1,37 @@
-# Hi, I'm Vivek Kumar Verma 👋
+# Vivek Kumar Verma · Technical portfolio
 
-### IIT Bombay Graduate | AI Evaluation | STEM Reasoning | Python & Data Analytics
+[Live portfolio](https://vivekiitb2708.github.io/) · [One-page profile PDF](assets/vivek-verma-profile.pdf) · [Audited project evidence](docs/project-evidence.md) · [Browser verification](docs/verification.md)
 
-I am focused on AI model evaluation, scientific reasoning,
-automated correctness testing and evidence-grounded
-response assessment.
+A static portfolio for an IIT Bombay BS Chemistry graduate working on AI evaluation, numerical reasoning and data analytics. The directory contains twelve interactive learning projects. Each case study has a shareable URL, a demo, a repository link, testing details and a source pinned to the audited revision. Eight hiring interests link to hand-selected cases and the skills behind each match.
 
-## Areas of Focus
+## Content and maintenance
 
-- LLM Evaluation & Instruction Following
-- AI Agents & Function Calling
-- RLHF & Human Preference Annotation
-- Hallucination Detection & Citation Validation
-- Python Coding Evaluation & Debugging
-- STEM & Quantitative Reasoning
+- Edit project records in `data/projects.json`. Recheck the upstream data, reports and tests before changing a statistic.
+- Edit role recommendations, methods and reading guides in `data/editorial.json`. The reading guides are editorial introductions to the linked projects.
+- Edit the homepage and public résumé in `templates/`. Run `python scripts/build.py` and commit the rendered homepage, case studies, guides and sitemap. The browser serves these files directly.
+- To export a revised résumé, start the local site, install the test dependencies listed below and run `node scripts/export-profile.js`. This prints the same public profile that visitors see on the homepage.
+- The GitHub Pages site serves the main branch from the repository root. There is no production build, external font request, analytics service or backend.
+- Search and recommendations run locally. The project directory, education, résumé, contact links and all individual case studies are available as HTML. The command palette opens with Ctrl+K or Command+K.
 
-## Featured Projects
+## Development and browser checks
 
-| Project | Live demo | Coverage |
-|---|---|---|
-| [TraceLab](https://github.com/vivekiitb2708/agent-function-calling-benchmark) | [Launch](https://vivekiitb2708.github.io/agent-function-calling-benchmark/web/) | 60 tool-use scenarios |
-| [ChemLab](https://github.com/vivekiitb2708/chemistry-stem-reasoning-benchmark) | [Launch](https://vivekiitb2708.github.io/chemistry-stem-reasoning-benchmark/web/) | 120 constructed STEM questions |
-| [PreferenceLab](https://github.com/vivekiitb2708/human-preference-evaluation-studio) | [Launch](https://vivekiitb2708.github.io/human-preference-evaluation-studio/web/) | 150 synthetic response pairs |
-| [FactLab](https://github.com/vivekiitb2708/llm-factuality-auditor) | [Launch](https://vivekiitb2708.github.io/llm-factuality-auditor/web/) | 72 structured claims |
-| [CodeLab](https://github.com/vivekiitb2708/coding-agent-evaluation-lab) | [Launch](https://vivekiitb2708.github.io/coding-agent-evaluation-lab/web/) | 48 test cases |
-| [AlgoScope](https://github.com/vivekiitb2708/algorithmic-reasoning-lab) | [Launch](https://vivekiitb2708.github.io/algorithmic-reasoning-lab/web/) | 8 algorithms, 400 seeded comparisons |
-| [RiskSignal](https://github.com/vivekiitb2708/financial-fraud-detection) | [Launch](https://vivekiitb2708.github.io/financial-fraud-detection/web/) | 30,000 simulated events |
-| [Kinetix](https://github.com/vivekiitb2708/computational-science-lab) | [Launch](https://vivekiitb2708.github.io/computational-science-lab/web/) | Euler and RK4 |
-| [DataLens](https://github.com/vivekiitb2708/python-data-analysis-lab) | [Launch](https://vivekiitb2708.github.io/python-data-analysis-lab/web/) | CSV and JSONL validation |
-| [RetailIQ](https://github.com/vivekiitb2708/retail-customer-analytics) | [Launch](https://vivekiitb2708.github.io/retail-customer-analytics/web/) | 24 simulated months |
-| [Retention Lab](https://github.com/vivekiitb2708/saas-retention-lab) | [Launch](https://vivekiitb2708.github.io/saas-retention-lab/frontend/) | 1,200 fictional customers |
-| [EvalPulse](https://github.com/vivekiitb2708/llm-evaluation-lab-v2) | [Launch](https://vivekiitb2708.github.io/llm-evaluation-lab-v2/web/) | 100 templated cases; source attributed |
+Use Python 3 and Node 22 or newer. From the repository root:
 
-## Portfolio website source
+```sh
+python scripts/build.py
+python -m http.server 8001 --bind 127.0.0.1
+```
 
-The self-contained [portfolio HTML](index.html) includes a searchable gallery, light/dark theme, education, technical toolkit and a printable resume overview. To publish at the account root, copy or import this repository into a public repository named `vivekiitb2708.github.io`, then enable GitHub Pages from main / (root). The website needs no build or runtime dependencies.
+In another terminal:
 
-[![Portfolio browser tests](https://github.com/vivekiitb2708/vivekiitb2708/actions/workflows/portfolio-browser.yml/badge.svg)](https://github.com/vivekiitb2708/vivekiitb2708/actions/workflows/portfolio-browser.yml)
+```sh
+npm install --no-save --package-lock=false playwright@1.58.2 axe-core@4.10.3
+npx playwright install chromium
+node test-portfolio.js
+```
 
-## Technical Skills
+The test runner saves screenshots, an accessibility result, a local navigation measurement and a print check in `qa-output/`. Set `PORTFOLIO_BASE_URL` to test a deployed copy, or `CHROMIUM_PATH` to use an installed Chromium binary. GitHub Actions runs the suite on pushes and pull requests and saves the previews as artifacts.
 
-Python · SQL · SQLite · JSON · Git · GitHub Actions
-· Automated Testing · Scientific Computing · Data Analytics
+## Credits
 
-## Portfolio Highlights
-
-- 5 dedicated AI evaluation frameworks
-- 450 synthetic benchmark items
-- 111 automated tests across the five frameworks
-- Successful CI workflows for all five frameworks
-- Cross-platform testing on Windows and Ubuntu
-
-These projects include AI-assisted learning implementations.
-My ongoing focus is independent validation, benchmark expansion,
-and practical model evaluation.
-
-## Open to Opportunities
-
-Available for remote contract opportunities in AI evaluation,
-STEM reasoning, coding evaluation, data quality and
-quantitative analysis.
+The linked repositories document the synthetic inputs, original source attributions, licenses and AI-assisted implementation work. EvalPulse retains Ricky Raushan’s MIT-licensed original evaluator and dataset. The central site links to those sources. The project diagrams were adapted from the original portfolio. The hero and sharing image use an illustrative computational orbital. Font licenses for DM Sans and Instrument Serif accompany the local font files in `assets/fonts/`.

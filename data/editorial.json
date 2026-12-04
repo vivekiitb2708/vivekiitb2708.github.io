@@ -1,0 +1,25 @@
+{
+  "roles": {
+    "AI Evaluation Specialist": ["Inspect tool-call correctness, reviewer preferences, and the evidence behind factuality scores.", ["TraceLab", "PreferenceLab", "FactLab"], "Argument validation · Rubric design · Citation checks"],
+    "STEM Expert": ["Follow a computed chemistry answer, compare numerical solvers, and trace a calibration calculation.", ["ChemLab", "Kinetix", "DataLens"], "Unit validation · Numerical methods · Regression"],
+    "Python Developer": ["Review reference implementations, trace an algorithm, and check how structured data is validated.", ["CodeLab", "AlgoScope", "DataLens"], "Python · Automated tests · Data validation"],
+    "Machine Learning Analyst": ["Inspect model thresholds, calibration fits, and the difference between scoring rules and model performance.", ["RiskSignal", "DataLens", "EvalPulse"], "Classification metrics · Regression · Exact-match scoring"],
+    "Data Analyst": ["Explore revenue, subscription cohorts, and the cleaning steps behind a measurement report.", ["RetailIQ", "Retention Lab", "DataLens"], "SQL · Cohort analysis · Data cleaning"],
+    "Financial Analyst": ["Trace recurring revenue movements, net sales, and the cost of a limited fraud-review queue.", ["Retention Lab", "RetailIQ", "RiskSignal"], "MRR reconciliation · Revenue concentration · Threshold analysis"],
+    "Product Analyst": ["Examine customer retention, repeat purchases, and the choices reviewers make between response pairs.", ["Retention Lab", "RetailIQ", "PreferenceLab"], "Cohort retention · Customer analytics · Preference annotation"],
+    "Startup Operations": ["Explore recurring revenue, customer concentration, and operational decisions under limited review capacity.", ["RetailIQ", "Retention Lab", "RiskSignal"], "Operating metrics · Subscription revenue · Review capacity"]
+  },
+  "skills": [
+    ["Programming & development", "Python, SQL, SQLite, JavaScript, HTML, CSS, and structured JSON.", "DataLens"],
+    ["AI evaluation", "Function calling, instruction following, preference annotation, factuality checks, and rubric design.", "TraceLab"],
+    ["Data science & analytics", "Measurement cleaning, regression, scikit-learn classifiers, and precision–recall analysis.", "RiskSignal"],
+    ["Scientific computing", "Chemical kinetics, Euler integration, fourth-order Runge–Kutta, and analytical error comparisons.", "Kinetix"],
+    ["Engineering workflow", "Git, GitHub Actions, reproducible reports, debugging, and reference-based tests.", "AlgoScope"],
+    ["Business & product analysis", "Revenue reconciliation, churn, repeat purchasing, and operational review capacity.", "Retention Lab"]
+  ],
+  "notes": [
+    {"title":"When the tool is right but the arguments are wrong", "slug":"tool-call-arguments", "topic":"AI evaluation", "project":"TraceLab", "intro":"A final answer can hide a mistake in the steps that produced it. A trace lets a reviewer look at each call separately.", "head":"Follow one failure", "body":"Open a failing example in TraceLab. Compare the requested operation with the tool name, then compare each argument with the reference. Check whether the returned value flows into the next step. Those are separate observations, even when the final verdict is a single pass or fail.", "question":"If the final answer happens to match, what would the trace still tell you about the reliability of that call?"},
+    {"title":"What a smaller time step buys you", "slug":"kinetics-step-size", "topic":"Scientific computing", "project":"Kinetix", "intro":"A first-order reaction gives a numerical solver something unusually valuable: an analytical result to compare with every prediction.", "head":"Change one input", "body":"Keep the rate constant, initial concentration, and elapsed time fixed. Compare Euler and RK4 with the analytical curve, then reduce the step size. Look at the numerical errors recorded at the same endpoint. A curve can appear smooth even when the error at that endpoint is substantial.", "question":"How much does halving the step size change the endpoint error for each solver?"},
+    {"title":"A fraud score meets a review queue", "slug":"fraud-review-capacity", "topic":"Analytics", "project":"RiskSignal", "intro":"A score becomes an operational decision when someone sets a threshold and assigns a reviewer to the alert.", "head":"Read the threshold alongside the workload", "body":"Use the interactive logistic-regression model to inspect a transaction score. Then inspect the recorded metrics for the evaluated models. Compare the volume of alerts a threshold would generate with the capacity of the review queue. Remember that the random-forest results come from a recorded run.", "question":"Which additional flagged transactions could a team actually inspect if it lowered its threshold?"}
+  ]
+}
