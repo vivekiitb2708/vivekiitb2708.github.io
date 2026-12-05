@@ -35,3 +35,7 @@ The test runner saves screenshots, an accessibility result, a local navigation m
 ## Credits
 
 The linked repositories document the synthetic inputs, original source attributions, licenses and AI-assisted implementation work. EvalPulse retains Ricky Raushan’s MIT-licensed original evaluator and dataset. The central site links to those sources. The project diagrams were adapted from the original portfolio. The hero and sharing image use an illustrative computational orbital. Font licenses for DM Sans and Instrument Serif accompany the local font files in `assets/fonts/`.
+
+## Engineering roadmap
+
+[Review the evidence-first roadmap and current draft extensions](docs/engineering-roadmap.md). Published case studies retain their audited baseline until new results are reviewed and verified.
