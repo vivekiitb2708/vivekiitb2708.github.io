@@ -34,3 +34,20 @@ These are AI-assisted draft changes pending CI and maintainer review. No live mo
 DataLens, RetailIQ, Kinetix and EvalPulse currently share identical frontend common.js and style.css blobs. Intentional shared infrastructure is acceptable; distinguish each interface by its workflow rather than superficial renaming. Preserve third-party attribution, do not rewrite history and do not claim independent personal implementation until verified.
 
 Before publishing any new metrics: run tests, resolve failures, record source revisions, review provenance and validate the deployed demo. Personal ownership exercises must be performed by the maintainer, not generated as completed work.
+
+## Implementation review index
+
+These draft pull requests contain initial functional extensions and regression tests; full acceptance gates remain pending.
+
+- [chemistry-stem-reasoning-benchmark: draft review](https://github.com/vivekiitb2708/chemistry-stem-reasoning-benchmark/pull/1)
+- [agent-function-calling-benchmark: draft review](https://github.com/vivekiitb2708/agent-function-calling-benchmark/pull/1)
+- [human-preference-evaluation-studio: draft review](https://github.com/vivekiitb2708/human-preference-evaluation-studio/pull/1)
+- [coding-agent-evaluation-lab: draft review](https://github.com/vivekiitb2708/coding-agent-evaluation-lab/pull/1)
+- [llm-factuality-auditor: draft review](https://github.com/vivekiitb2708/llm-factuality-auditor/pull/1)
+- [financial-fraud-detection: draft review](https://github.com/vivekiitb2708/financial-fraud-detection/pull/1)
+- [algorithmic-reasoning-lab: draft review](https://github.com/vivekiitb2708/algorithmic-reasoning-lab/pull/1)
+- [computational-science-lab: draft review](https://github.com/vivekiitb2708/computational-science-lab/pull/1)
+- [python-data-analysis-lab: draft review](https://github.com/vivekiitb2708/python-data-analysis-lab/pull/1)
+- [saas-retention-lab: draft review](https://github.com/vivekiitb2708/saas-retention-lab/pull/1)
+- [retail-customer-analytics: draft review](https://github.com/vivekiitb2708/retail-customer-analytics/pull/1)
+- [llm-evaluation-lab-v2: draft review](https://github.com/vivekiitb2708/llm-evaluation-lab-v2/pull/1)
