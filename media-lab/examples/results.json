@@ -1,0 +1,84 @@
+{
+  "sync -120": {
+    "fps": 25.0,
+    "flash_ms": 1000.0,
+    "tone_ms": 880.0,
+    "offset_ms": -120.0,
+    "limit_ms": 40,
+    "passed": false
+  },
+  "sync -40": {
+    "fps": 25.0,
+    "flash_ms": 1000.0,
+    "tone_ms": 960.0,
+    "offset_ms": -40.0,
+    "limit_ms": 40,
+    "passed": true
+  },
+  "sync +0": {
+    "fps": 25.0,
+    "flash_ms": 1000.0,
+    "tone_ms": 1000.0,
+    "offset_ms": 0.0,
+    "limit_ms": 40,
+    "passed": true
+  },
+  "sync +40": {
+    "fps": 25.0,
+    "flash_ms": 1000.0,
+    "tone_ms": 1040.0,
+    "offset_ms": 40.0,
+    "limit_ms": 40,
+    "passed": true
+  },
+  "sync +41": {
+    "fps": 25.0,
+    "flash_ms": 1000.0,
+    "tone_ms": 1041.0,
+    "offset_ms": 41.0,
+    "limit_ms": 40,
+    "passed": false
+  },
+  "sync +160": {
+    "fps": 25.0,
+    "flash_ms": 1000.0,
+    "tone_ms": 1160.0,
+    "offset_ms": 160.0,
+    "limit_ms": 40,
+    "passed": false
+  },
+  "identical": {
+    "changed_pixels": 0,
+    "changed_pct": 0.0,
+    "bbox_xyxy": null,
+    "passed": true
+  },
+  "noise": {
+    "changed_pixels": 0,
+    "changed_pct": 0.0,
+    "bbox_xyxy": null,
+    "passed": true
+  },
+  "shift": {
+    "changed_pixels": 10723,
+    "changed_pct": 8.2739,
+    "bbox_xyxy": [
+      160,
+      117,
+      302,
+      247
+    ],
+    "passed": false
+  },
+  "lighting": {
+    "changed_pixels": 44303,
+    "changed_pct": 34.1844,
+    "bbox_xyxy": [
+      64,
+      19,
+      380,
+      229
+    ],
+    "passed": false
+  }
+}

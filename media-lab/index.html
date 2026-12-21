@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media QA Lab · Vivek Kumar Verma</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091222;color:#f2f6ff;font:16px/1.5 system-ui}main{max-width:1060px;margin:auto;padding:30px 5%}nav,header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav,footer{font-size:14px}a,small,output{color:#62e5c4}h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.055em;margin:38px 0 0;line-height:1.1}h2{margin:4px 0 14px;letter-spacing:-.035em}p,footer,figcaption{color:#b7c8de}section{margin:28px 0;padding:clamp(15px,3vw,30px);background:#101f35;border:1px solid #2a405c;border-radius:18px}button{font:inherit;color:inherit;background:#1e3551;border:1px solid #465a71;border-radius:7px;padding:7px 12px;cursor:pointer}button[aria-pressed=true]{background:#74e4cb;color:#071d29}figure{margin:0;flex:1;min-width:0}img{width:100%;border-radius:10px}small,output,figcaption{font:14px/1.6 monospace}input{accent-color:#74e4cb;width:100%;margin:16px 0}#track{background:repeating-linear-gradient(90deg,#284059 0 1px,transparent 1px 10%);height:95px;position:relative;margin:20px 0;border-block:1px solid #40556b}i{position:absolute;left:50%;height:48%;border-left:3px solid #87aeff;padding-left:6px;color:#aac7ff;font:14px monospace}#tone{bottom:0;border-color:#ffae78;color:#ffae78;transform:translateX(-100%);border-left:none;border-right:3px solid;padding:0 6px 0 0}footer{padding-bottom:50px}@media(max-width:620px){.frames{display:block}figure{margin-top:12px}}
+</style>
+<main><nav><a href="https://vivekiitb2708.github.io/">← Vivek Kumar Verma</a><a href="https://github.com/vivekiitb2708/vivekiitb2708.github.io/tree/main/media-lab">Code &amp; tests ↗</a></nav>
+<h1>Media QA Lab</h1><p>Explore ten synthetic cases across two Python tools. Change a decision threshold or inspect a render defect.</p>
+<section><small>01 / VIDEO + AUDIO</small><h2>Is the tone in sync?</h2>
+<p>Choose a measured offset. The flash occurs at 1,000 ms. Negative values mean the tone starts early.</p>
+<div class="row" id="choices"></div><div id="track"><i>Flash</i><i id="tone">Tone</i></div>
+<label for="limit">Allowed offset ±<span id="value">40</span> ms</label><input type="range" id="limit" min="0" max="200" value="40">
+<output id="decision"></output></section>
+<section><small>02 / 3D GRAPHICS</small><h2>Which pixels changed?</h2>
+<div class="row"><button id="shift">Move sphere 12 px</button><button id="lighting">Dim light by 35%</button><label><input style="width:auto" id="diff" type="checkbox"> Show difference</label></div>
+<div class="row frames"><figure><figcaption>Reference</figcaption><img src="examples/reference.png" alt="Three overlapping shaded spheres"></figure><figure><figcaption id="caption">Candidate</figcaption><img id="preview" alt="Selected comparison frame"></figure></div>
+<p>A pixel counts if any RGB channel changes by more than 8 levels. The allowed area is 0.5%.</p><output id="result"></output></section>
+<footer>AI-generated reference implementations and test data. This viewer replays <a href="examples/results.json">recorded Python results</a> and recalculates the sync decision in your browser. It does not analyze uploaded media.</footer></main>
+<script>
+const el=id=>document.getElementById(id);
+fetch('examples/results.json').then(r=>r.json()).then(data=>{
+let current,mode;
+function refresh(){
+ const d=data[current],limit=Number(el('limit').value);
+ el('value').textContent=limit;
+ el('tone').style.left=(50+d.offset_ms/5)+'%';
+ el('decision').textContent=(Math.abs(d.offset_ms)<=limit?'PASS':'FAIL')+' · Tone at '+d.tone_ms+' ms · Offset '+d.offset_ms+' ms';
+}
+for(const key of Object.keys(data).filter(k=>k.startsWith('sync'))){
+ const b=document.createElement('button');b.textContent=key.slice(5)+' ms';
+ b.onclick=()=>{current=key;for(const item of el('choices').children)item.setAttribute('aria-pressed',item===b);refresh()};
+ el('choices').append(b);
+}
+el('choices').lastChild.click();el('limit').oninput=refresh;
+function show(key){
+ mode=key; const d=data[key],diff=el('diff').checked;
+ for(const id of ['shift','lighting'])el(id).setAttribute('aria-pressed',id===key);
+ el('preview').src='examples/'+key+(diff?'-diff':'')+'.png';
+ el('caption').textContent=diff?'Maximum channel error':'Candidate';
+ el('result').textContent=(d.passed?'PASS':'FAIL')+' · '+d.changed_pixels.toLocaleString('en-US')+' pixels · '+d.changed_pct+'% changed';
+}
+el('shift').onclick=()=>show('shift');el('lighting').onclick=()=>show('lighting');el('diff').onchange=()=>show(mode);show('shift')
+}).catch(()=>el('choices').textContent='Could not load results. Serve the folder over HTTP.')
+</script></html>
