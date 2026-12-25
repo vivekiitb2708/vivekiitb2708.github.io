@@ -129,16 +129,28 @@ function drawPicture(f) {
   if (m.usable < 2) box.append(node('p','Too few usable samples for spatial warnings.'));
 }
 
+function validFindings(f) {
+  if (f.findings === undefined) return true;
+  const text = x => x === null || typeof x === 'string';
+  return ['pass','review','fail','error'].includes(f.verdict) && Array.isArray(f.findings) &&
+    f.findings.every(x => ['review','fail','error'].includes(x?.severity) &&
+      typeof x.title === 'string' && typeof x.fix === 'string' && text(x.measured) && text(x.expected) &&
+      (x.waived === undefined || typeof x.waived?.reason === 'string' && typeof x.waived.approved_by === 'string') &&
+      (x.start === null || Number.isFinite(x.start)) && (x.end === null || Number.isFinite(x.end)));
+}
+
 function valid(data) {
   const positive = x => Number.isFinite(x) && x > 0;
   const browser=['0.4.0','0.5.0'].includes(data?.version) && data.engine==='browser';
   if (data?.version==='0.5.0' && !['studio','project'].every(k =>
     typeof data.brand?.[k]==='string' && data.brand[k].length<=32)) return false;
+  const list = x => Array.isArray(x) && x.every(k => typeof k === 'string');
+  if (data?.spec !== undefined && !(typeof data.spec?.name === 'string' && list(data.spec.checked) && list(data.spec.not_checked))) return false;
   return (browser || ['0.1.0','0.2.0','0.3.0'].includes(data?.version)) &&
     ['black_s','freeze_s','silence_s',browser?'step_s':'max_start_gap_ms'].every(k => positive(data.policy?.[k])) &&
     Array.isArray(data.files) && data.files.length && data.files.length <= 1000 &&
     data.files.every(f => typeof f?.name === 'string' && ['pass','review','error'].includes(f.status) &&
-      validLevels(f.audio_metrics) && validPicture(f.video_metrics) &&
+      validLevels(f.audio_metrics) && validPicture(f.video_metrics) && validFindings(f) &&
       Array.isArray(f.flags) && f.flags.every(k => Object.hasOwn(labels,k)) &&
       Array.isArray(f.events) && f.events.every(e => ['black','silence','freeze'].includes(e.kind) &&
         Number.isFinite(e.start) && (e.end === null || Number.isFinite(e.end) && e.end > e.start)));
@@ -157,9 +169,9 @@ function load(data, isDemo, urls=new Map()) {
   byId('reset').hidden = demo;
   byId('export').disabled = false;
   put('source', demo ? 'Synthetic demo' : data.engine==='browser' ? (data.sample?'Quick scan · sample':'Browser quick scan') : 'Local report');
-  const count = state => data.files.filter(x => x.status === state).length;
+  const count = state => data.files.filter(x => (x.verdict || x.status) === state).length;
   put('summary', data.files.length + (data.files.length===1 ? ' file' : ' files') + '  ·  ' +
-    count('review') + ' for review  ·  ' + count('pass') + ' passed  ·  ' + count('error') +
+    (count('fail') ? count('fail') + ' failed  ·  ' : '') + count('review') + ' for review  ·  ' + count('pass') + ' passed  ·  ' + count('error') +
     (count('error')===1 ? ' error' : ' errors'));
   const p = data.policy;
   put('pictureRules', p.repeat_run ? 'Two samples trigger review for sharpness below ' +
@@ -173,6 +185,7 @@ function load(data, isDemo, urls=new Map()) {
     p.quiet_db + ' dB · Stream start gap > ' + p.max_start_gap_ms + ' ms.' +
     (p.imbalance_db ? ' Stereo difference above ' + p.imbalance_db +
       ' dB or one silent channel triggers review. Three consecutive same-sign samples at or above 99.99% of full scale suggest clipping.' : ''));
+  if (data.spec) put('rules','Checked against ' + data.spec.name + ' · ' + data.spec.checked.join(', ') + (data.spec.not_checked.length ? ' · Not checked: ' + data.spec.not_checked.join(', ') : '') + ' · ' + byId('rules').textContent);
   if(data.engine==='browser') put('rules','Black ≥ '+p.black_s+' s · Low motion ≥ '+p.freeze_s+' s · Silence ≥ '+p.silence_s+' s. Video is sampled at 4 Hz. Audio is decoded at 48 kHz. The full scanner adds stream timing, loudness and picture metrics.');
   draw();
 }
@@ -186,7 +199,7 @@ function draw() {
   for (const f of rows) {
     const b = node('button', null, 'file');
     selected(b, f === active);
-    b.append(node('strong', f.name), node('small', f.status.toUpperCase() + ' · ' + time(f.duration)));
+    b.append(node('strong', f.name), node('small', (f.verdict || f.status).toUpperCase() + ' · ' + time(f.duration)));
     b.onclick = () => {
       active = f;
       for (const other of files.children) selected(other, other === b);
@@ -219,14 +232,15 @@ function inspect(f) {
   put('hint', local ? 'Select a time range to play it. Unmute to check audio. Load demo clears previews.' : preview ? 'Select a finding to seek. Unmute for the test tone.' :
     'Saved reports contain measurements only.');
   put('name', f?.name ?? 'Preview');
-  put('status', f?.status || '');
-  byId('status').className = f ? 'flag ' + f.status : '';
-  put('count', f ? f.events.length + f.flags.length : 0);
+  const verdict = f?.verdict || f?.status || '';
+  put('status', verdict);
+  byId('status').className = f ? 'flag ' + (verdict === 'fail' ? 'error' : verdict) : '';
+  put('count', f ? f.findings?.length ?? f.events.length + f.flags.length : 0);
   for (const id of ['issues','tracks','metadata','details','end']) byId(id).replaceChildren();
   document.querySelector('.ticks').hidden = !f?.duration;
   if (!f) return;
   const v = f.video, a = f.audio;
-  put('metadata', [v && v.width + ' × ' + v.height, v?.codec_name, a?.codec_name,
+  put('metadata', [v && (v.display_width ?? v.width) + ' × ' + (v.display_height ?? v.height), v?.codec_name, a?.codec_name,
     Number.isFinite(f.duration) && time(f.duration)].filter(Boolean).join('  /  '));
   put('end', time(f.duration));
   const info = report.engine==='browser' ?
@@ -239,7 +253,17 @@ function inspect(f) {
     byId('details').append(node('dt',key),node('dd',value ?? '—'));
   }
   const issues = byId('issues');
-  for (const flag of f.flags) {
+  for (const x of f.findings || []) {
+    const row = node('div', null, 'event');
+    if (['black','silence','freeze'].includes(x.rule)) row.append(node('i',null,x.rule));
+    row.append((x.waived ? 'Waived · ' : x.severity === 'fail' ? 'Fail · ' : '') + x.title,
+      node('small', x.start === null ? 'Whole file' : (x.approximate ? '≈ ' : '') + time(x.start) + ' – ' +
+        (x.end === null ? 'EOF' : time(x.end))));
+    if (x.measured) row.append(node('small',x.expected ? 'Measured ' + x.measured + ' · Expected ' + x.expected : x.measured));
+    row.append(node('small',x.waived ? 'Waived: ' + x.waived.reason + ' · Approved by ' + x.waived.approved_by : x.fix));
+    issues.append(row);
+  }
+  for (const flag of f.findings ? [] : f.flags) {
     const number = f.video_metrics?.first_frame?.[flag];
     const jump = !byId('compare').hidden && pictureKeys.includes(flag);
     const item = node(jump ? 'button' : 'div',labels[flag],jump ? 'event compareLink' : 'event');
@@ -259,7 +283,7 @@ function inspect(f) {
     }
     byId('tracks').append(line);
   }
-  for (const e of f.events) {
+  for (const e of f.findings ? [] : f.events) {
     const row = node(preview ? 'button' : 'div', null, 'event');
     row.append(node('i',null,e.kind),labels[e.kind],
       node('small', time(e.start) + ' – ' + (e.end === null ? 'EOF' : time(e.end))));
