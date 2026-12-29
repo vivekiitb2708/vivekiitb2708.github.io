@@ -84,6 +84,8 @@ async function run() {
         .click();
     }
 
+    // The link above opens a new page. Its shortcut works once the script has loaded.
+    await page.waitForLoadState("load");
     await page.keyboard.press("Control+k");
     await page.locator("#palette-query").fill("unlikelynomatch");
     assert.ok(await page.locator("#palette-empty").isVisible());
